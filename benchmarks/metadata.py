@@ -212,6 +212,7 @@ _CODE_PACKAGES = {
     "pyorbit": ["fftw", "mpich", "mpi4py", "numpy"],
     "xsuite": ["xsuite", "xtrack", "xfields", "numpy"],
     "scibmad": ["julia"],
+    "spacecharge": ["julia"],
     "elegant": ["mpich", "gsl", "liblapack", "fftw"],  # elegant itself is a source build (see _CODE_SRC_DIRS)
     "helix": ["pytorch", "numpy", "scipy"],  # linac_gen is a pip --no-deps source install (see _CODE_SRC_DIRS)
     "synergia": ["fftw", "hdf5", "gsl", "mpich", "mpi4py", "numpy"],  # synergia is a source build (see _CODE_SRC_DIRS)
@@ -332,6 +333,10 @@ def code_version_label(code: str) -> str:
     version."""
     dirs = list(_CODE_SRC_DIRS.get(code, []))
     jl_ver = ""
+    if code == "spacecharge":
+        _, jl_ver = _julia_manifest_dep("SpaceCharge", "codes/spacecharge/Manifest.toml")
+        if jl_ver:
+            return f"{jl_ver} (e082204)"
     if code == "scibmad":
         # SciBmad is a Julia path-`develop` dep (no git-tree-sha1 in the Manifest, since it's a local
         # checkout), so the hard-coded laptop path misses on other hosts -> "?". Take its checkout

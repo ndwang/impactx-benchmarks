@@ -1,0 +1,11 @@
+[deps]
+SpaceCharge = "886cafed-6ce3-46b8-9147-fe45a2210a4b"
+FFTW = "7a1cc6ca-a08e-5f09-9a61-12ab85a5140d"
+KernelAbstractions = "63c18a36-062a-441e-b654-da1e3ab1ce7c"
+CUDA = "052768ef-5323-5732-b1bb-66c8b64840ba"
+
+[sources]
+SpaceCharge = {url = "https://github.com/bmad-sim/SpaceCharge.jl", rev = "e08220436a9b4c302db7d342eb3810323471775e"}
+
+[compat]
+julia = "1.11"

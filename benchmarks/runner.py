@@ -140,8 +140,7 @@ def _launch_cmd(cfg: Config, script: Path, ranks: int, threads: int, cpus: list)
                        "--ranks", str(ranks), "--threads", str(threads),
                        "--cpus", cpu_csv, "--device", cfg.device]
     if code.launcher == "julia":
-        # GPU uses the scibmad-gpu project (adds CUDA.jl); CPU uses the threaded scibmad project
-        project = "codes/scibmad-gpu" if cfg.device == "cuda" else "codes/scibmad"
+        project = f"codes/{cfg.pixi_env}"
         inner = ["julia", f"-t{threads}", f"--project={project}", str(script)]
     elif code.launcher == "bmad":
         # compiled Fortran driver (links conda libbmad); `script` is the .in namelist

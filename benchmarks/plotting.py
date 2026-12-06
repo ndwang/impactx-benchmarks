@@ -39,6 +39,7 @@ CODE_COLORS = {
     "pyorbit": "tab:purple",
     "xsuite": "tab:orange",
     "scibmad": "tab:brown",
+    "spacecharge": "teal",
     "bmad": "black",         # was missing -> defaulted to gray, colliding with impactz's tab:gray
     "elegant": "tab:cyan",
     "helix": "tab:pink",
@@ -55,6 +56,7 @@ CODE_DISPLAY = {
     "pyorbit": "PyOrbit",
     "xsuite": "XSuite",
     "scibmad": "SciBMad",
+    "spacecharge": "SpaceCharge.jl",
     "bmad": "BMad",
     "elegant": "Elegant",
     "helix": "Helix",

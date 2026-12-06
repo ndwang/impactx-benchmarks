@@ -211,6 +211,12 @@ xsuite = "==0.53.4"
 # --------------------------------------------------------------------------- #
 # SciBmad.jl (Julia registry package; native LLVM codegen; SP/DP).
 # --------------------------------------------------------------------------- #
+[feature.spacecharge.dependencies]
+julia = ">=1.11"
+
+[feature.spacecharge.tasks]
+build-spacecharge = { cmd = "julia --project=codes/spacecharge codes/spacecharge/build.jl", description = "Instantiate SpaceCharge.jl" }
+
 [feature.scibmad.dependencies]
 julia = ">=1.11"      # >=1.11 avoids the conda-forge Pkg.add SSL/CA bug
 
@@ -484,6 +490,7 @@ pyat = { features = ["pyat"], no-default-feature = true }
 pyorbit = { features = ["pyorbit"], no-default-feature = true }
 xsuite = { features = ["xsuite"], no-default-feature = true }
 scibmad = { features = ["scibmad"], no-default-feature = true }
+spacecharge = { features = ["spacecharge"], no-default-feature = true }
 bmad = { features = ["bmad"], no-default-feature = true }
 # single-precision ImpactX lives in its own env (separate SP-compiled build of the same source)
 impactx-sp = { features = ["impactx"], no-default-feature = true }

@@ -150,6 +150,17 @@ CODES: dict[str, Code] = {
         ),
         precisions=frozenset({DOUBLE}),
     ),
+    "spacecharge": Code(
+        name="spacecharge",
+        repo="https://github.com/bmad-sim/SpaceCharge.jl",
+        pixi_env="spacecharge",
+        install="julia",
+        parallelism="julia-threads",
+        launcher="julia",
+        capabilities=frozenset({SPACE_CHARGE, SPACE_CHARGE_3D}),
+        precisions=frozenset({SINGLE, DOUBLE}),
+        language="julia",
+    ),
     "scibmad": Code(
         name="scibmad",
         repo="https://github.com/bmad-sim/SciBmad.jl",
@@ -347,7 +358,7 @@ _OBS_SPIN = ("sigma_sx", "sigma_sy")
 #     stays point-sampled in x and y.
 #   * Hockney, point: the kernel is sampled at the cell centres. PyORBIT (_defineGreenF: 1/r).
 _SC3D_METHODS = (
-    ("full 3D IGF", ("impactx", "impactz", "bmad", "helix", "cheetah", "xsuite")),
+    ("full 3D IGF", ("impactx", "impactz", "bmad", "helix", "cheetah", "xsuite", "spacecharge")),
     ("Hockney\nz-integrated", ("synergia",)),
     ("Hockney\npoint 1/r", ("pyorbit",)),
 )
@@ -609,7 +620,7 @@ _FM_BUILD_ENV = {
 
 def _supports_fastmath(cfg: Config) -> bool:
     """Whether a fast-math (overlay) variant exists for this base config."""
-    if cfg.code == "scibmad":
+    if cfg.code in ("scibmad", "spacecharge"):
         return False  # no fast-math knob (Julia 1.12 removed --math-mode; no @fastmath upstream)
     if cfg.code == "cheetah" and cfg.options.get("compile") != "inductor":
         return False  # eager Torch has no fast-math; only the compiled variant does
@@ -677,6 +688,14 @@ _BASE_CONFIGS = [
     _cfg("xsuite-cpu-dp", "xsuite", DOUBLE, options={}),
     # -- SciBmad.jl: Julia threads; tracking only (no fast-math knob) ----------
     _cfg("scibmad-cpu-dp", "scibmad", DOUBLE, options={}),
+    _cfg("spacecharge-direct-cpu-dp", "spacecharge", DOUBLE, device="cpu", options={"field_method": "direct"}),
+    _cfg("spacecharge-direct-cpu-sp", "spacecharge", SINGLE, device="cpu", options={"field_method": "direct"}),
+    _cfg("spacecharge-direct-cuda-dp", "spacecharge", DOUBLE, device="cuda", options={"field_method": "direct"}),
+    _cfg("spacecharge-direct-cuda-sp", "spacecharge", SINGLE, device="cuda", options={"field_method": "direct"}),
+    _cfg("spacecharge-potential-fd-cpu-dp", "spacecharge", DOUBLE, device="cpu", options={"field_method": "potential_fd"}),
+    _cfg("spacecharge-potential-fd-cpu-sp", "spacecharge", SINGLE, device="cpu", options={"field_method": "potential_fd"}),
+    _cfg("spacecharge-potential-fd-cuda-dp", "spacecharge", DOUBLE, device="cuda", options={"field_method": "potential_fd"}),
+    _cfg("spacecharge-potential-fd-cuda-sp", "spacecharge", SINGLE, device="cuda", options={"field_method": "potential_fd"}),
     # -- Bmad: native Fortran driver (libbmad, no Tao); exact-native + spin -----
     _cfg("bmad-cpu-dp", "bmad", DOUBLE, options={}),
     # -- Elegant: MPI (Pelegant), input-file driven; DP-only, no fast-math, no PIC space charge --
