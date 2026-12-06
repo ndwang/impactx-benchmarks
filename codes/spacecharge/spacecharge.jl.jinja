@@ -50,19 +50,19 @@ function run()
         y .+= T(L) .* py
         KernelAbstractions.synchronize(backend)
     end
+{% if device == "cuda" %}
+    initial = (x0,y0,z0,px0,py0,pe0)
+{% else %}
     initial = copy.((x,y,z,px,py,pe))
+{% endif %}
     track!()  # warm up all kernels and FFT plans, not just solve
-    times = Int[]
-    for _ in 1:3
-        for (dest, src) in zip((x,y,z,px,py,pe), initial)
-            copyto!(dest, src)
-        end
-        KernelAbstractions.synchronize(backend)
-        t0 = time_ns()
-        track!()
-        push!(times, time_ns()-t0)
+    for (dest, src) in zip((x,y,z,px,py,pe), initial)
+        copyto!(dest, src)
     end
-    elapsed = round(Int, median(times))
+    KernelAbstractions.synchronize(backend)
+    t0 = time_ns()
+    track!()
+    elapsed = time_ns()-t0
 
     x, y, z, px, py, pe = map(v -> Float64.(Array(v)), (x,y,z,px,py,pe))
     rms(v) = std(v; corrected=false)

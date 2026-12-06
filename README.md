@@ -97,6 +97,7 @@ A100.
 | [Synergia](https://github.com/fnalacceleratormodeling/synergia2) | ✓\* | ✓ | ✓\* | ✗ | `physics ✗` | ✓\* | ✗ | ✓ | MPI+OpenMP (Kokkos) | source (CMake) |
 | [IMPACT-Z](https://github.com/impact-lbl/IMPACT-Z) | ✓ | `simpler model` | ✓ | ✗ | ✓ | ✗ | ✗ | ✗ | MPI | source (CMake, Fortran) |
 | [HELIX](https://github.com/Accel-Toolkit/HELIX) | ✗ | ✗ | ✗ | ✗ | ✓ | ✗ | ✓ | ✓ | torch | source (pip) |
+| [SpaceCharge.jl](https://github.com/ndwang/SpaceCharge.jl) (direct / potential-FD) | ✗ | ✗ | ✗ | ✗ | direct: `physics ✗`; potential-FD: ✓ | ✗ | ✓ | ✓ | Julia threads | Julia pkg |
 | [Elegant](https://github.com/rtsoliday/elegant) | ✓ | `simpler model` | `simpler model` | ✗ | ✗ | ✗ | ✗ | ✓ | MPI (Pelegant) | source (Make) |
 
 The FODO and space-charge benchmarks split on the element/solver *model* so the comparison is
@@ -127,7 +128,7 @@ tolerance. Cheetah, pyAT, PyORBIT, Synergia, IMPACT-Z and HELIX have no spin tra
 spin tracking is experimental and gives zero spin spread here, so it is excluded (✗).
 ⁴ **space charge** — open-boundary FFT PIC, with plots grouped by how the kernel treats a mesh cell.
 ImpactX, IMPACT-Z, Bmad, HELIX, Cheetah and Xsuite use a **full 3D integrated Green function (IGF)**;
-Synergia's kernel is integrated along z only; PyORBIT samples **point 1/r** at cell centres. The 3D
+SpaceCharge.jl offers both direct-field IGF and potential IGF followed by finite differences; Green-function caching is disabled for both. Synergia's kernel is integrated along z only; PyORBIT samples **point 1/r** at cell centres. The 3D
 benchmark is a single kick on a cold 490:1 (rest-frame) Gaussian bunch, checked against the **exact
 closed-form field** (`scenarios/spacecharge/analytic.py`), so no code is the reference; a code that
 misses it reads `physics ✗`. The 2.5D benchmark still compares to ImpactX on a beam where space charge
