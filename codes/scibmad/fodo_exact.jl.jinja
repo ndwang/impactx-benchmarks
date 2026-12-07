@@ -1,15 +1,7 @@
 #!/usr/bin/env julia
 # Auto-generated benchmark run script: SciBmad.jl / fodo_exact.
-# MatrixKick = a symplectic kick-MATRIX-kick splitting (Yoshida order 4), the genuine EXACT
-# NON-PARAXIAL quad map. Verified from BeamTracking v0.7.0 source (src/kernels/quadrupole_kick.jl,
-# https://github.com/bmad-sim/BeamTracking.jl/blob/v0.7.0/src/kernels/quadrupole_kick.jl):
-# the "matrix" piece is a linear chromatic sin/cos map with kappa=sqrt(k1/(1+delta)) (paraxial by
-# itself), BUT the surrounding "kick" pieces apply a position kick using the EXACT longitudinal
-# momentum Ps=sqrt((1+delta)^2-px^2-py^2) -- i.e. s*px*(px^2+py^2)/(P*Ps*(P+Ps)), cubic+ in the
-# transverse angles. So the NET map is non-paraxial (amplitude-dependent focusing / spherical
-# aberration; does not exactly preserve emittance), converging to the exact quad Hamiltonian.
-# Empirically it clusters with ImpactX ExactQuad (-0.11% on this scenario), NOT with the paraxial
-# pole. The Drift is SciBmad's exact non-paraxial map -> a fully exact (non-paraxial) FODO model.
+# Both FODO scenarios use the exact MatrixKick and drift maps in SciBmad.
+# Match the original three-stage Yoshida split and omit quadrupole fringe kicks.
 using SciBmad
 using SciBmad.BeamTracking: track!
 using Random, Statistics
@@ -46,9 +38,8 @@ v0[:, 5] .= sigma_t .* randn(NPART); v0[:, 6] .= sigma_p .* randn(NPART)
 v0 = CuArray(v0)  # move the (CPU-seeded) beam to the GPU
 {% endif %}
 sp = Species("electron")
-# MatrixKick = exact NON-PARAXIAL quad (kick-matrix-kick w/ exact-Ps drift correction; Yoshida o4)
-qf = Quadrupole(Kn1=k1, L=quad_length, tracking_method=MatrixKick())
-qd = Quadrupole(Kn1=-k1, L=quad_length, tracking_method=MatrixKick())
+qf = Quadrupole(fringe_at=Fringe.NoEnd, Kn1=k1, L=quad_length, tracking_method=MatrixKick(opt_scheme=false))
+qd = Quadrupole(fringe_at=Fringe.NoEnd, Kn1=-k1, L=quad_length, tracking_method=MatrixKick(opt_scheme=false))
 d = Drift(L=drift_length)
 bl = Beamline([qf, d, qd, d], species_ref=sp, E_ref=total_energy_eV)
 

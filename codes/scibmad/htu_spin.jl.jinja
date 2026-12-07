@@ -3,6 +3,7 @@
 # Same HTU lattice as htu (spec-baked), tracked with spin (Bunch spin=true allocates
 # identity rotation quaternions). Beam starts fully spin-aligned (+z); the chicane
 # differentially precesses spins -> depolarization, measured as the RMS spin spread.
+# Match the original three-stage Yoshida split and omit quadrupole fringe kicks.
 using SciBmad
 using SciBmad.BeamTracking: track!
 using Random, Statistics
@@ -42,10 +43,10 @@ els = LatElement[]
 {% if el.kind == "drift" %}
 push!(els, Drift(L={{ el.L }}))
 {% elif el.kind == "quad" %}
-push!(els, Quadrupole(Kn1={{ el.k1 }}, L={{ el.L }}, tracking_method=MatrixKick()))
+push!(els, Quadrupole(fringe_at=Fringe.NoEnd, Kn1={{ el.k1 }}, L={{ el.L }}, tracking_method=MatrixKick(opt_scheme=false)))
 {% elif el.kind == "bend" %}
 {% if el.angle|abs > 1e-12 %}
-push!(els, SBend(L={{ el.L }}, angle={{ el.angle }}))
+push!(els, SBend(tracking_method=BendKick(opt_scheme=false), L={{ el.L }}, angle={{ el.angle }}))
 {% else %}
 push!(els, Drift(L={{ el.L }}))
 {% endif %}
