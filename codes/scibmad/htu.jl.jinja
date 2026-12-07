@@ -4,6 +4,7 @@
 # bend angles, lengths), mapped to Beamlines elements with fair models:
 #   quad -> MatrixKick (exact thick chromatic), drift -> exact, bend -> SBend.
 using SciBmad
+using SciBmad.BeamTracking: track!
 using Random, Statistics
 {% if device == "cuda" %}
 using CUDA  # GPU: CuArray bunch + KernelAbstractions CUDA backend
@@ -36,7 +37,7 @@ v0[:, 6] .= sigma_p .* randn(NPART) .+ mu_p   # delta with mean offset
 v0 = CuArray(v0)  # move the (CPU-seeded) beam to the GPU
 {% endif %}
 sp = Species("electron")
-els = LineElement[]
+els = LatElement[]
 {% for el in htu_spec %}
 {% if el.kind == "drift" %}
 push!(els, Drift(L={{ el.L }}))

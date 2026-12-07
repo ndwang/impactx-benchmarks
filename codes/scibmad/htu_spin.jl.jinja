@@ -4,6 +4,7 @@
 # identity rotation quaternions). Beam starts fully spin-aligned (+z); the chicane
 # differentially precesses spins -> depolarization, measured as the RMS spin spread.
 using SciBmad
+using SciBmad.BeamTracking: track!
 using Random, Statistics
 {% if device == "cuda" %}
 using CUDA  # GPU: CuArray bunch + KernelAbstractions CUDA backend
@@ -36,7 +37,7 @@ v0[:, 6] .= sigma_p .* randn(NPART) .+ mu_p
 v0 = CuArray(v0)  # move the (CPU-seeded) beam to the GPU
 {% endif %}
 sp = Species("electron")
-els = LineElement[]
+els = LatElement[]
 {% for el in htu_spec %}
 {% if el.kind == "drift" %}
 push!(els, Drift(L={{ el.L }}))

@@ -275,7 +275,6 @@ _CODE_SRC_DIRS = {
     # then legacy paths for older trees.
     "impactx": [".builds/src/impactx-cpu-dp-ieee", ".builds/src/impactx-cpu-dp", ".builds/src/impactx"],
     "pyorbit": [os.environ.get("PYORBIT_SRC", ""), "/home/axel/src/PyORBIT3", ".builds/src/PyORBIT3"],
-    "scibmad": [os.environ.get("SCIBMAD_PATH", ""), "/home/axel/src/SciBmad.jl", ".builds/src/SciBmad.jl"],
     "bmad": [os.environ.get("BMAD_SRC", ""), "/home/axel/src/bmad-ecosystem", ".builds/src/bmad-ecosystem"],
     "elegant": [os.environ.get("ELEGANT_SRC", ""), "/home/axel/src/elegant", ".builds/src/elegant"],
     "helix": [os.environ.get("HELIX_SRC", ""), "/home/axel/src/HELIX", ".builds/src/HELIX"],
@@ -333,10 +332,7 @@ def code_version_label(code: str) -> str:
     dirs = list(_CODE_SRC_DIRS.get(code, []))
     jl_ver = ""
     if code == "scibmad":
-        # SciBmad is a Julia path-`develop` dep (no git-tree-sha1 in the Manifest, since it's a local
-        # checkout), so the hard-coded laptop path misses on other hosts -> "?". Take its checkout
-        # path from the RESOLVED Manifest (correct per host) and git describe it; keep the Manifest
-        # version as the fallback so the label never regresses to "?".
+        # Only describe a checkout if the resolved project actually uses one.
         jl_path, jl_ver = _julia_manifest_dep("SciBmad")
         if jl_path:
             dirs.insert(0, jl_path)

@@ -6,6 +6,7 @@
 # (the same model as ImpactX ChrQuad / Cheetah drift_kick_drift / pyAT QuadLinearPass /
 # Xsuite mat-kick-mat), plus the exact non-paraxial drift.
 using SciBmad
+using SciBmad.BeamTracking: track!
 using Random, Statistics
 {% if device == "cuda" %}
 using CUDA  # GPU: CuArray bunch + KernelAbstractions CUDA backend

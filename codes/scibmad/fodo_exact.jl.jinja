@@ -11,6 +11,7 @@
 # Empirically it clusters with ImpactX ExactQuad (-0.11% on this scenario), NOT with the paraxial
 # pole. The Drift is SciBmad's exact non-paraxial map -> a fully exact (non-paraxial) FODO model.
 using SciBmad
+using SciBmad.BeamTracking: track!
 using Random, Statistics
 {% if device == "cuda" %}
 using CUDA  # GPU: CuArray bunch + KernelAbstractions CUDA backend
